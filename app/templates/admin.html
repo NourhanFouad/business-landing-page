@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Edit your site</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f7f3ee;color:#201a17}
+header{background:#7b4b2a;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px}
+header form{margin-left:auto}header button{background:#fff;color:#7b4b2a;border:0;padding:8px 12px;border-radius:4px;cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:22px}
+form.edit{display:grid;gap:12px;background:#fff;padding:20px;border-radius:6px;border:1px solid #eadfd3}
+label{display:grid;gap:4px;font-size:14px}input,textarea{padding:10px;font:inherit;border:1px solid #d9c8b8;border-radius:4px}
+button.save{background:#7b4b2a;color:#fff;border:0;padding:12px;border-radius:4px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:18px;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #eee}
+.flash{background:#eaf6ec;padding:10px;border-radius:4px;margin-bottom:12px}</style></head>
+<body>
+<header><strong>Edit your site</strong>
+  <form method="post" action="/admin/logout"><button type="submit">Sign out</button></form>
+</header>
+<main>
+  {% for category, message in get_flashed_messages(with_categories=true) %}<p class="flash">{{ message }}</p>{% endfor %}
+  <form class="edit" method="post" action="/admin">
+    <label>Business name <input name="business_name" value="{{ site.business_name }}"></label>
+    <label>Tagline <input name="tagline" value="{{ site.tagline }}"></label>
+    <label>About <textarea name="about" rows="4">{{ site.about }}</textarea></label>
+    <label>What you make (one per line: Title|Description)
+      <textarea name="services" rows="6">{{ site.services }}</textarea></label>
+    <label>Phone <input name="phone" value="{{ site.phone }}"></label>
+    <label>WhatsApp number (digits only, with country code) <input name="whatsapp" value="{{ site.whatsapp }}"></label>
+    <label>Email <input name="email" value="{{ site.email }}"></label>
+    <label>Address <input name="address" value="{{ site.address }}"></label>
+    <label>Opening hours <input name="hours" value="{{ site.hours }}"></label>
+    <label>Brand colour <input name="primary_color" value="{{ site.primary_color }}"></label>
+    <button class="save" type="submit">Save changes</button>
+  </form>
+
+  <h2>Messages from the site ({{ leads|length }})</h2>
+  <table>
+    <thead><tr><th>When</th><th>Name</th><th>Phone</th><th>Email</th><th>Message</th></tr></thead>
+    <tbody>
+    {% for lead in leads %}
+      <tr><td>{{ lead['created_at'] }}</td><td>{{ lead['name'] }}</td><td>{{ lead['phone'] }}</td>
+          <td>{{ lead['email'] }}</td><td>{{ lead['message'] }}</td></tr>
+    {% else %}
+      <tr><td colspan="5">No messages yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

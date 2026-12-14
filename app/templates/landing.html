@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.business_name }} - {{ site.tagline }}</title>
+  <style>
+    :root { --brand: {{ site.primary_color }}; --ink: #201a17; --paper: #fffaf5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--paper); }
+    header.hero { min-height: 78vh; display: grid; place-items: center; text-align: center;
+                  padding: 60px 20px; background: linear-gradient(160deg, #fff 0%, #f6e9dc 60%, #efd8c4 100%); }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin: 0 0 12px; letter-spacing: -1px; }
+    .hero p.tagline { font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: #6b5445; margin: 0 0 28px; }
+    .hero .hours { font-family: system-ui, sans-serif; font-size: 14px; letter-spacing: .08em;
+                   text-transform: uppercase; color: var(--brand); margin-bottom: 26px; }
+    .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    a.button, button.button { background: var(--brand); color: #fff; padding: 13px 22px; border-radius: 4px;
+            text-decoration: none; font-family: system-ui, sans-serif; font-size: 15px; border: 0; cursor: pointer; }
+    a.button.secondary { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+    section { padding: 70px 20px; max-width: 980px; margin: 0 auto; }
+    h2 { font-size: 2rem; margin: 0 0 18px; }
+    .services { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .service { background: #fff; border: 1px solid #efe2d6; border-radius: 6px; padding: 18px; }
+    .service h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .service p { margin: 0; color: #6b5445; font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.5; }
+    .about { background: #fff; border-top: 1px solid #efe2d6; border-bottom: 1px solid #efe2d6; }
+    .contact-grid { display: grid; gap: 30px; grid-template-columns: 1fr 1fr; }
+    form.contact { display: grid; gap: 12px; font-family: system-ui, sans-serif; }
+    form.contact input, form.contact textarea { padding: 11px 12px; border: 1px solid #d9c8b8; border-radius: 4px; font: inherit; }
+    .flash { padding: 12px 14px; border-radius: 4px; font-family: system-ui, sans-serif; margin-bottom: 14px; }
+    .flash.success { background: #eaf6ec; } .flash.error { background: #fdecea; }
+    footer { text-align: center; padding: 30px; color: #7d6757; font-family: system-ui, sans-serif; font-size: 13px; }
+    @media (max-width: 720px) { .contact-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="hours">{{ site.hours }}</p>
+      <h1>{{ site.business_name }}</h1>
+      <p class="tagline">{{ site.tagline }}</p>
+      <div class="buttons">
+        <a class="button" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        <a class="button secondary" href="#contact">Send a message</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="about">
+    <h2>About us</h2>
+    <p>{{ site.about }}</p>
+  </section>
+
+  <section>
+    <h2>What we make</h2>
+    <div class="services">
+      {% for service in services %}
+      <article class="service">
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Find us</h2>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="flash {{ category }}">{{ message }}</p>
+    {% endfor %}
+    <div class="contact-grid">
+      <div>
+        <p><strong>{{ site.address }}</strong></p>
+        <p>{{ site.hours }}</p>
+        <p>Phone: <a href="tel:{{ site.phone }}">{{ site.phone }}</a></p>
+        <p>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        <p><a class="button" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
+      <form class="contact" method="post" action="{{ url_for('contact') }}">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="tel" name="phone" placeholder="Phone number">
+        <input type="email" name="email" placeholder="Email (optional)">
+        <textarea name="message" rows="4" placeholder="What can we help with?" required></textarea>
+        <button class="button" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>{{ site.business_name }} &middot; {{ site.address }} &middot; <a href="/admin">Owner login</a></p>
+    <p>Demo site. The business, address and phone number are sample data.</p>
+  </footer>
+</body>
+</html>
