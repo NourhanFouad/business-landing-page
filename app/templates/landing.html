@@ -19,12 +19,14 @@
             text-decoration: none; font-family: system-ui, sans-serif; font-size: 15px; border: 0; cursor: pointer; }
     a.button.secondary { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
     section { padding: 70px 20px; max-width: 980px; margin: 0 auto; }
+    section.band { max-width: none; padding: 0; background: #fff; border-top: 1px solid #efe2d6;
+                   border-bottom: 1px solid #efe2d6; }
+    section.band > .inner { max-width: 980px; margin: 0 auto; padding: 70px 20px; }
     h2 { font-size: 2rem; margin: 0 0 18px; }
     .services { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
     .service { background: #fff; border: 1px solid #efe2d6; border-radius: 6px; padding: 18px; }
     .service h3 { margin: 0 0 6px; font-size: 1.15rem; }
     .service p { margin: 0; color: #6b5445; font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.5; }
-    .about { background: #fff; border-top: 1px solid #efe2d6; border-bottom: 1px solid #efe2d6; }
     .contact-grid { display: grid; gap: 30px; grid-template-columns: 1fr 1fr; }
     form.contact { display: grid; gap: 12px; font-family: system-ui, sans-serif; }
     form.contact input, form.contact textarea { padding: 11px 12px; border: 1px solid #d9c8b8; border-radius: 4px; font: inherit; }
@@ -47,9 +49,11 @@
     </div>
   </header>
 
-  <section class="about">
-    <h2>About us</h2>
-    <p>{{ site.about }}</p>
+  <section class="band">
+    <div class="inner">
+      <h2>About us</h2>
+      <p>{{ site.about }}</p>
+    </div>
   </section>
 
   <section>
